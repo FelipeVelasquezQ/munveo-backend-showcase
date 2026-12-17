@@ -1,12 +1,12 @@
-# Munveo — backend
+# Munveo · backend showcase
 
-Munveo is an offline document-intelligence appliance for law firms. A lawyer asks about their
-matter's documents and gets a short answer in which every statement points to the exact page and
-passage it came from. It runs on its own hardware inside the office, and nothing leaves the building.
+Munveo is an offline document-intelligence appliance for law firms. It is a small server that sits in the
+firm's office, reads the firm's files and answers questions about them. Every answer shows the exact page and
+passage it came from. Nothing leaves the building: no cloud, no telemetry, no outside service.
 
-> **Source code is private; walkthrough on request.**
-> This repository is a showcase. It describes the backend; the code lives in a private repository.
-> The interface has its own showcase: [munveo-frontend-showcase](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase).
+This repository shows the **server** of Munveo: what it does, how it is built and how its quality is checked.
+**The source code is private.** A walkthrough is available on request. The web interface has its own
+showcase: [munveo-frontend-showcase](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase).
 
 ## What the backend does
 
@@ -55,6 +55,8 @@ flowchart LR
 
 ## Engineering practices
 
+These are rules in the codebase, each one enforced by a check:
+
 | Rule | How it is enforced |
 |---|---|
 | **Offline.** No external service, telemetry or remote logging; nothing is downloaded at runtime. | Models ship with the unit, which refuses to start without them. The test suite fails if any code opens an outbound connection. File converters run sandboxed, without network. An on-unit check watches for outbound packets. |
@@ -64,13 +66,13 @@ flowchart LR
 | **Versioned API contracts.** The interface lives in another repository and depends on them. | Over 30 versioned contract documents; changes are additive only, and contract tests check the served routes and shapes. |
 | **Quality gates.** A change may not make retrieval or answers worse. | On every pull request: lint, the full test suite, a routing gate and a retrieval gate against a frozen baseline. Answer-quality changes also run a seeded before-and-after comparison on the target hardware. |
 
-## Quality in numbers
+## Quality checks
 
 - About **4,900 tests** in about **340 test files**, run as **more than 10,000 test cases**.
 - **Continuous integration** on every pull request: lint, the full suite, and the routing and
   retrieval gates.
 
-## Stack
+## Tech stack
 
 Python · FastAPI · SQLite with full-text search · a local vector index · local embedding, reranking
 and language models · text recognition for scans · Docker and nginx on the appliance · Alembic
@@ -78,25 +80,15 @@ migrations · pytest and Ruff · GitHub Actions.
 
 ## How this project was built
 
-Munveo is built by one developer working with an AI coding agent, Claude Code. The split of the work is
-deliberate:
-
-- **I own the product and the decisions.** I set the scope, approve the plan of every large change before code
-  is written, and review and merge every pull request myself: more than 90 so far, each kept to a
-  single concern.
-- **The agent works inside written rules.** The repository carries the product's non-negotiables
-  (offline, permissions before search, nothing stated without a citation), its architecture, its
-  conventions and a step-by-step change process. The agent follows them, and the checks above catch
-  it when it does not.
-- **Every change is proven, not trusted.** New behaviour gets its test first, and the test must fail on the old code.
-  Refactors are compared side by side with the previous version. Changes to permissions, answers or
-  the network also go through dedicated reviewer agents before they reach me.
-- **The codebase is audited regularly.** Whole-repository audits for correctness, security, dead code
-  and quality turn into ranked findings, then into plans I approve, then into small pull requests.
-
-The result is a codebase where the AI does much of the typing, and a person stays accountable for what
-ships.
+Munveo is built by one developer working with an AI coding agent (Claude Code). I set the scope of each phase,
+the product rules and the architecture. The agent proposes a plan, writes the code and its tests, and runs the
+checks. I review every pull request before it is merged, as change and quality control: more than 90 so far.
+Each change follows the same cycle: read the code first, plan, write a failing test first, make the change,
+run the checks, have specialised reviewer agents check it (security, evidence and citations, simplicity),
+then open a pull request. On top of that, I run regular audits of the whole codebase for correctness,
+security, dead code and quality; their findings become plans I approve, then small pull requests. The
+agent's project instructions live in the private repository.
 
 ## License
 
-Copyright © 2026 FelipeVelasquezQ. All rights reserved.
+Copyright © 2026 FelipeVelasquezQ. All rights reserved. See [LICENSE](LICENSE).
