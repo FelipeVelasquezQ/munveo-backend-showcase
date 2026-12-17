@@ -1,31 +1,62 @@
-# Munveo · backend showcase
+<div align="center">
 
-Munveo is an offline document-intelligence appliance for law firms. It is a small server that sits in the
-firm's office, reads the firm's files and answers questions about them. Every answer shows the exact page and
-passage it came from. Nothing leaves the building: no cloud, no telemetry, no outside service.
+# Munveo · backend
 
-This repository shows the **server** of Munveo: what it does, how it is built and how its quality is checked.
-**The source code is private.** A walkthrough is available on request. The web interface has its own
-showcase: [munveo-frontend-showcase](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase).
+**Ask your firm's documents. Every answer shows its page and passage. Nothing leaves the office.**
 
-## What the backend does
+![Source: private](https://img.shields.io/badge/source-private-555555)
+![Offline first](https://img.shields.io/badge/offline-first-2E7D32)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
 
-- **Reads a firm's files.** PDFs, Word, Excel, PowerPoint, CSV and plain text, plus scanned pages and
-  photos through text recognition. Files come in by upload or through a watched folder.
-- **Answers questions about them.** In the language of the question, in English or Spanish. Every
-  statement is tied to a page and passage that opens in the viewer, and when the documents do not say
-  something, the answer says so: "not in these documents".
-- **Keeps each person to what they may see.** Roles, client matters, ethical walls and per-file access
-  levels decide what a person can open, search or be answered from.
-- **Organises the library.** Folders, categories with suggestions a person accepts, file versions, a
-  Trash with undo, and an audit trail of who changed what.
-- **Finds what the files state.** Dates, deadlines and amounts are located and cited, never computed.
-- **Runs and updates offline.** It installs from local media and takes signed update packages,
-  with rollback if an update fails, so no engineer has to be on site.
+[Web app showcase](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase) · Walkthrough on request
 
-## Architecture
+</div>
 
-### A file, from arrival to answerable
+![A question answered with its citations and the evidence beside it](images/answer.png)
+
+*The web app showing an answer this server produced, with its evidence. Synthetic demo data: no real client
+files or people appear.*
+
+This repository is the showcase of Munveo's **server**: what it does, how it is built and how its quality is
+checked. **The source code is private.**
+
+## 💡 Why it exists
+
+Law firms hold client files that should not leave the office, and a lawyer has to be able to check every
+answer against its source. Munveo is a small offline appliance that sits in the firm, reads its files and
+answers questions about them, citing the exact page and passage, or saying plainly that the answer is not
+in the documents.
+
+## ✨ Features
+
+- 🔍 **Cited answers**: in the language of the question (English or Spanish), each statement tied to a page and passage that opens in the viewer.
+- 🔒 **Permissions before search**: roles, client matters, ethical walls and access levels decide what a person can search or be answered from.
+- 📄 **Reads every kind of file**: PDF, Word, Excel, PowerPoint, CSV and text, plus scans and photos through text recognition.
+- 🗂️ **An organised library**: folders, categories a person accepts, file versions, a Trash with undo and an audit trail.
+- 📅 **Dates and amounts located, never computed**: deadlines, obligations and figures the files state, each with its citation.
+- 📴 **Offline from install to update**: installs from local media and takes signed update packages, with rollback.
+
+## 🧭 How it works
+
+**A question, from asking to a cited answer**
+
+```mermaid
+flowchart LR
+    Q[Question] --> P[Permissions<br/>role, matter, wall, access level]
+    P --> S[Search only the files<br/>this person may open<br/>keywords + meaning]
+    S --> R[Best passages ranked]
+    R --> W[Answer written<br/>from those passages only]
+    W --> C{Do the passages<br/>answer it?}
+    C -- yes --> A[Answer with citations<br/>page + passage]
+    C -- no --> N["Not in these documents"]
+```
+
+<details>
+<summary>And how a file becomes answerable</summary>
+
+**A file, from arrival to answerable**
 
 ```mermaid
 flowchart LR
@@ -40,20 +71,9 @@ flowchart LR
     G --> H
 ```
 
-### A question, from asking to a cited answer
+</details>
 
-```mermaid
-flowchart LR
-    Q[Question] --> P[Permissions<br/>role, matter, wall, access level]
-    P --> S[Search only the files<br/>this person may open<br/>keywords + meaning]
-    S --> R[Best passages ranked]
-    R --> W[Answer written<br/>from those passages only]
-    W --> C{Do the passages<br/>answer it?}
-    C -- yes --> A[Answer with citations<br/>page + passage]
-    C -- no --> N["Not in these documents"]
-```
-
-## Engineering practices
+## 🛡️ Engineering practices
 
 These are rules in the codebase, each one enforced by a check:
 
@@ -66,19 +86,25 @@ These are rules in the codebase, each one enforced by a check:
 | **Versioned API contracts.** The interface lives in another repository and depends on them. | Over 30 versioned contract documents; changes are additive only, and contract tests check the served routes and shapes. |
 | **Quality gates.** A change may not make retrieval or answers worse. | On every pull request: lint, the full test suite, a routing gate and a retrieval gate against a frozen baseline. Answer-quality changes also run a seeded before-and-after comparison on the target hardware. |
 
-## Quality checks
+## ✅ Quality checks
 
 - About **4,900 tests** in about **340 test files**, run as **more than 10,000 test cases**.
-- **Continuous integration** on every pull request: lint, the full suite, and the routing and
-  retrieval gates.
+- **Continuous integration** on every pull request: lint, the full suite, and the routing and retrieval gates.
 
-## Tech stack
+## 🧰 Tech stack
 
-Python · FastAPI · SQLite with full-text search · a local vector index · local embedding, reranking
-and language models · text recognition for scans · Docker and nginx on the appliance · Alembic
-migrations · pytest and Ruff · GitHub Actions.
+Python · FastAPI · SQLite with full-text search · a local vector index · local embedding, reranking and
+language models · text recognition for scans · Docker and nginx on the appliance · Alembic · pytest · Ruff ·
+GitHub Actions
 
-## How this project was built
+## 🚦 Project status
+
+In active development. The core path (reading files, permissioned search and cited answers) runs end to end
+and is tested. Newer features such as matters, ethical walls, file versions and the page preview are built and
+tested, and are switched on per unit once they pass acceptance on the target hardware. Source code is private;
+a walkthrough is available on request.
+
+## 🤝 How this project was built
 
 Munveo is built by one developer working with an AI coding agent (Claude Code). I set the scope of each phase,
 the product rules and the architecture. The agent proposes a plan, writes the code and its tests, and runs the
@@ -92,3 +118,5 @@ agent's project instructions live in the private repository.
 ## License
 
 Copyright © 2026 FelipeVelasquezQ. All rights reserved. See [LICENSE](LICENSE).
+
+Built by Felipe Velasquez · [felipevelasquez.dev](https://felipevelasquez.dev)
