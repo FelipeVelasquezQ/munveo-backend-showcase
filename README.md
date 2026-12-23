@@ -14,11 +14,9 @@
 
 </div>
 
-<a href="video/munveo-film.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/munveo-film-poster.jpg"><img src="images/munveo-film.webp" alt="From the Munveo film: the network cable is unplugged, and the app still answers with the document, the page and the passage highlighted"></picture></a>
+https://github.com/user-attachments/assets/9e408b64-a547-4f6c-9282-3cdedcd25b5f
 
-*From the Munveo film: with the network cable unplugged, the server still answers, and the web app opens the
-cited page and passage. [Download the full film](video/munveo-film.mp4?raw=true) (MP4, with sound).
-Synthetic demo data: no real client files or people appear.*
+<p align="center"><sub>▶️ The Munveo film (41 s, with sound) · <a href="video/munveo-film.mp4?raw=true">download the MP4</a> · synthetic demo data</sub></p>
 
 This repository is the showcase of Munveo's **server**: what it does, how it is built and how its quality is
 checked. **The source code is private.**
@@ -35,7 +33,7 @@ in the documents.
 - 🔍 **Cited answers**: in the language of the question (English or Spanish), each statement tied to a page and passage that opens in the viewer.
 - 🔒 **Permissions before search**: a person's role (owner, manager or staff) decides what they can search or be answered from, before anything is retrieved.
 - 📄 **Reads common file types**: PDFs, Word documents, spreadsheets and presentations, plus scans and photos through text recognition.
-- 🗂️ **An organised library**: folders, categories a person accepts, file versions, a Trash with undo and an audit trail.
+- 🗂️ **An organised library**: folders and an audit trail. Folder editing with the Trash and undo, categories and file versions are built but stay off until they pass acceptance on a unit.
 - 📅 **Dates and amounts located, never computed**: deadlines, obligations and figures the files state, each with its citation.
 - 📴 **Offline, updates included**: an update is a signed package, checked before anything stops; a rollback puts back every file it replaced.
 
@@ -43,7 +41,8 @@ in the documents.
 
 ![A question answered with its citations and the evidence beside it](images/answer.png)
 
-*The web app showing an answer this server produced, with its evidence.*
+*The web app showing an answer this server produced, with its evidence. Synthetic demo data: no real client
+files or people appear.*
 
 **A question, from asking to a cited answer**
 
