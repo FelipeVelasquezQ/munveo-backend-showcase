@@ -10,14 +10,13 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
 
-[Web app showcase](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase) · Walkthrough on request
+[munveo.com](https://munveo.com) · [Web app showcase](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase) · Walkthrough on request
 
 </div>
 
-![A question answered with its citations and the evidence beside it](images/answer.png)
+https://github.com/user-attachments/assets/9e408b64-a547-4f6c-9282-3cdedcd25b5f
 
-*The web app showing an answer this server produced, with its evidence. Synthetic demo data: no real client
-files or people appear.*
+<p align="center"><sub>▶️ The Munveo film (41 s, with sound) · <a href="video/munveo-film.mp4?raw=true">download the MP4</a> · synthetic demo data</sub></p>
 
 This repository is the showcase of Munveo's **server**: what it does, how it is built and how its quality is
 checked. **The source code is private.**
@@ -32,19 +31,24 @@ in the documents.
 ## ✨ Features
 
 - 🔍 **Cited answers**: in the language of the question (English or Spanish), each statement tied to a page and passage that opens in the viewer.
-- 🔒 **Permissions before search**: roles, client matters, ethical walls and access levels decide what a person can search or be answered from.
-- 📄 **Reads every kind of file**: PDF, Word, Excel, PowerPoint, CSV and text, plus scans and photos through text recognition.
-- 🗂️ **An organised library**: folders, categories a person accepts, file versions, a Trash with undo and an audit trail.
+- 🔒 **Permissions before search**: a person's role (owner, manager or staff) decides what they can search or be answered from, before anything is retrieved.
+- 📄 **Reads common file types**: PDFs, Word documents, spreadsheets and presentations, plus scans and photos through text recognition.
+- 🗂️ **An organised library**: folders and an audit trail. Folder editing with the Trash and undo, categories and file versions are built but stay off until they pass acceptance on a unit.
 - 📅 **Dates and amounts located, never computed**: deadlines, obligations and figures the files state, each with its citation.
-- 📴 **Offline from install to update**: installs from local media and takes signed update packages, with rollback.
+- 📴 **Offline, updates included**: an update is a signed package, checked before anything stops; a rollback puts back every file it replaced.
 
 ## 🧭 How it works
+
+![A question answered with its citations and the evidence beside it](images/answer.png)
+
+*The web app showing an answer this server produced, with its evidence. Synthetic demo data: no real client
+files or people appear.*
 
 **A question, from asking to a cited answer**
 
 ```mermaid
 flowchart LR
-    Q[Question] --> P[Permissions<br/>role, matter, wall, access level]
+    Q[Question] --> P[Permissions<br/>by role, before search]
     P --> S[Search only the files<br/>this person may open<br/>keywords + meaning]
     S --> R[Best passages ranked]
     R --> W[Answer written<br/>from those passages only]
@@ -100,9 +104,10 @@ GitHub Actions
 ## 🚦 Project status
 
 In active development. The core path (reading files, permissioned search and cited answers) runs end to end
-and is tested. Newer features such as matters, ethical walls, file versions and the page preview are built and
-tested, and are switched on per unit once they pass acceptance on the target hardware. Source code is private;
-a walkthrough is available on request.
+and is tested. Newer features are built and tested in the code but switched off: each has a capability key that
+stays false until the feature passes acceptance on a unit. They include matters, ethical walls and access levels,
+folder editing with the Trash and undo, categories and file versions. Source code is private; a walkthrough is
+available on request.
 
 ## 🤝 How this project was built
 
