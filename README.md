@@ -17,8 +17,8 @@
 <a href="video/munveo-film.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/munveo-film-poster.jpg"><img src="images/munveo-film.webp" alt="From the Munveo film: the network cable is unplugged, and the app still answers with the document, the page and the passage highlighted"></picture></a>
 
 *From the Munveo film: with the network cable unplugged, the server still answers, and the web app opens the
-cited page and passage. [Watch the full film, with sound](video/munveo-film.mp4). Synthetic demo data: no
-real client files or people appear.*
+cited page and passage. [Download the full film](video/munveo-film.mp4?raw=true) (MP4, with sound).
+Synthetic demo data: no real client files or people appear.*
 
 This repository is the showcase of Munveo's **server**: what it does, how it is built and how its quality is
 checked. **The source code is private.**
